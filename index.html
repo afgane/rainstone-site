@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainstone: compute cost reporting for Galaxy</title>
+  <meta name="description" content="Rainstone reports the estimated compute cost of Galaxy jobs, tools and workflow runs within minutes, and can pause new Batch jobs at a user-set spending limit.">
+  <meta property="og:title" content="Rainstone: compute cost reporting for Galaxy">
+  <meta property="og:description" content="Estimated compute cost of Galaxy jobs, tools and workflow runs, within minutes of the work being done.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rainstone.anvilproject.org/">
+  <meta property="og:image" content="https://rainstone.anvilproject.org/images/social.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#top" aria-label="Rainstone home">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        Rainstone
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#galaxy-terms">Features</a></li>
+          <li><a href="#spend-limit">Spend limit</a></li>
+          <li><a href="#accuracy">Accuracy</a></li>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="https://github.com/afgane/rainstone">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">Compute cost reporting for Galaxy</p>
+        <h1>What did that analysis cost?</h1>
+        <p class="lead">
+          Rainstone reports the estimated compute cost of Galaxy jobs, tools
+          and workflow runs within minutes of the work being done. It is
+          included in Galaxy on AnVIL and opens from the <strong>$</strong>
+          icon in Galaxy's top bar.
+        </p>
+        <p class="actions">
+          <a class="button primary" href="#get-started">Get started on AnVIL</a>
+          <a class="button" href="https://github.com/afgane/rainstone">Source on GitHub</a>
+        </p>
+      </div>
+      <figure class="frame hero-image">
+        <a href="images/overview.webp" title="Open full size"><img src="images/overview.webp" width="1521" height="826"
+             alt="Rainstone's overview page: $16.28 of Batch compute and $1.79 for the Galaxy server over one week, with a bar chart of daily Batch compute split into workflow runs and jobs outside workflows."></a>
+      </figure>
+    </section>
+
+    <section class="facts" aria-label="At a glance">
+      <ul>
+        <li>
+          <span class="fact-figure">Minutes</span>
+          <span>after a job runs, its cost appears. Google's billing reports
+            usually take 24 hours or more.</span>
+        </li>
+        <li>
+          <span class="fact-figure">&frac12;%</span>
+          <span>typical difference from Google's billed compute cost,
+            validated on over 30,000 Galaxy jobs.</span>
+        </li>
+        <li>
+          <span class="fact-figure">Galaxy terms</span>
+          <span>Jobs, tools and workflow runs instead of virtual machines and
+            CPU hours.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="feature" id="galaxy-terms">
+      <div class="feature-text">
+        <h2>Costs in Galaxy terms</h2>
+        <p>
+          Google Cloud bills for virtual machines, CPU hours and Batch jobs.
+          Researchers working in Galaxy think in terms of tools, jobs and
+          workflows. Rainstone links the two. Typical questions it answers:
+        </p>
+        <ul class="questions">
+          <li>What has my work cost since I started Galaxy today?</li>
+          <li>What did yesterday's RNA-seq workflow run cost, from start to
+            finish?</li>
+          <li>Which tools account for most of this month's compute?</li>
+          <li>How much did that one large alignment job cost?</li>
+        </ul>
+        <p>
+          A workflow run is reported with its total cost and a breakdown by
+          tool and step. Filtering and search are there when needed and stay
+          out of the way when not.
+        </p>
+      </div>
+      <figure class="frame">
+        <a href="images/workflow-run.webp" title="Open full size"><img src="images/workflow-run.webp" width="1729" height="1221" loading="lazy"
+             alt="The Workflow runs page with the RNAseq_PE run open: $1.44 run total, completed in 2 hours 15 minutes, with a cost breakdown by tool listing cutadapt, rna star, bamFilter, cufflinks and others."></a>
+      </figure>
+    </section>
+
+    <section class="feature reverse" id="galaxy-server">
+      <div class="feature-text">
+        <h2>The Galaxy server, shown once</h2>
+        <p>
+          Smaller jobs run on the Galaxy server itself, which is running
+          anyway. These jobs add no extra cost and are labelled as having
+          used the Galaxy server. The server's own cost is reported once, with
+          its hourly rate and the time since it started, and is never split
+          among jobs.
+        </p>
+      </div>
+      <figure class="frame">
+        <a href="images/galaxy-server.webp" title="Open full size"><img src="images/galaxy-server.webp" width="1153" height="502" loading="lazy"
+             alt="The Galaxy server page: $1.79 since the server started, $0.76 per hour while running, 16 vCPUs and 64 GiB memory, with a chart of jobs running on the server over 2 hours 21 minutes."></a>
+      </figure>
+    </section>
+
+    <section class="feature" id="spend-limit">
+      <div class="feature-text">
+        <h2>A spending limit for Batch</h2>
+        <p>
+          Analyses occasionally cost more than planned, for example when a
+          workflow is run on a much larger dataset than intended. The Batch
+          spending limit is meant to stop such runaway costs early and to make
+          compute budgets more predictable.
+        </p>
+        <ol class="steps">
+          <li>The limit is set in Rainstone with <strong>Set a Batch spend
+            limit</strong>.</li>
+          <li>When estimated Batch spending approaches it, Galaxy stops
+            sending new jobs to Batch and posts a notification.</li>
+          <li>Jobs already running either finish or are stopped, depending on
+            the option chosen with the limit.</li>
+          <li>Raising or turning off the limit lets waiting jobs continue.</li>
+        </ol>
+        <p>
+          Jobs on the Galaxy server are not affected. No limit is active until
+          one is set.
+        </p>
+      </div>
+      <figure class="frame">
+        <a href="images/batch-spend-limit.webp" title="Open full size"><img src="images/batch-spend-limit.webp" width="1160" height="926" loading="lazy"
+             alt="The Batch spend limit page: a $100.00 limit with $44.89 recorded so far and $55.11 before the limit, and a choice between letting running jobs finish or stopping them too."></a>
+      </figure>
+    </section>
+
+    <section class="accuracy" id="accuracy">
+      <h2>Fast, and close to the bill</h2>
+      <p>
+        Cost data in Google's billing reports usually appears 24 hours or more
+        after the work was done. Rainstone estimates cost while jobs run and as
+        they finish, and a job's cost typically appears within a few minutes.
+      </p>
+      <p>
+        Validated against Google's billing on over 30,000 Galaxy jobs and
+        hundreds of dollars of compute, Rainstone's estimates are typically
+        within half a percent of Google's billed compute cost.
+      </p>
+    </section>
+
+    <section class="fine-print" id="fine-print">
+      <h2>The fine print, in large print</h2>
+      <p>
+        Rainstone is an estimator, not an accountant. Think of it as a friend
+        with a calculator who watched your whole analysis: quick, attentive and
+        nearly always right, but not the one who sends the invoice. That is
+        still Google. The two usually differ by a few cents. Now and then a
+        job's cost data goes missing, and Rainstone owns up ("N jobs need cost
+        data") rather than quietly calling it $0.00.
+      </p>
+      <p>
+        Rainstone covers compute only. Storage, network traffic, discounts,
+        credits and taxes stay with Google's billing reports. It also covers
+        Galaxy only; other AnVIL apps, such as Jupyter or RStudio, are not
+        included.
+      </p>
+      <p>
+        The spending limit is best effort too. Rainstone needs several minutes
+        to see what Batch is doing, and stopping jobs takes a few minutes more,
+        so final spending can end up somewhat above the limit. This is more
+        likely when running jobs are allowed to finish. The limit is an early
+        warning, not a guarantee.
+      </p>
+    </section>
+
+    <section class="get-started" id="get-started">
+      <h2>Get started</h2>
+      <p>Rainstone is included in new Galaxy on AnVIL environments.</p>
+      <ol class="steps">
+        <li>Launch Galaxy from an AnVIL workspace, as described in the
+          <a href="https://anvilproject.org/learn/run-interactive-analyses/getting-started-with-galaxy">getting
+          started with Galaxy on AnVIL guide</a>.</li>
+        <li>Run a tool or a workflow.</li>
+        <li>Select the <strong>$</strong> icon in Galaxy's top bar to see what
+          it cost.</li>
+      </ol>
+      <p class="aside">
+        Running Galaxy somewhere else? Deployment instructions are in the
+        <a href="https://github.com/afgane/rainstone">GitHub repository</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>
+        Rainstone reports estimated compute cost for Galaxy. Estimates, not
+        invoices.
+      </p>
+      <ul>
+        <li><a href="https://github.com/afgane/rainstone">Source on GitHub</a></li>
+        <li><a href="https://anvilproject.org/news/2026/12/10/rainstone-compute-costs-for-galaxy">Announcement</a></li>
+        <li><a href="https://anvilproject.org">AnVIL</a></li>
+        <li><a href="https://galaxyproject.org">Galaxy</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
